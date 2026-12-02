@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register - Helix Solution</title>
+<style>body{font-family:Arial;margin:0;background:#f4f4f4}header{background:#0a0a23;color:#fff;padding:20px;text-align:center}.box{max-width:400px;margin:30px auto;background:#fff;padding:20px;border-radius:15px}input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ddd;box-sizing:border-box}button{width:100%;padding:14px;background:#25D366;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:16px}a{color:#0a0a23}</style>
+</head><body>
+<header><h2>HELIX SOLUTION</h2><p>Create Account</p></header>
+<div class="box">
+<h3>Register</h3>
+<input id="name" placeholder="Full Name">
+<input id="phone" placeholder="Phone Number e.g 0773903266">
+<input id="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Create Password">
+<button onclick="register()">Create Account</button>
+<p>Already have account? <a href="login.html">Login here</a></p>
+<p><a href="index.html">← Back to Store</a></p>
+</div>
+<script>
+function register(){
+  var name=document.getElementById("name").value;
+  var phone=document.getElementById("phone").value;
+  var email=document.getElementById("email").value;
+  var pass=document.getElementById("pass").value;
+  if(!name||!phone||!email||!pass){alert("Please fill all fields");return;}
+  localStorage.setItem("helix_user", JSON.stringify({name:name,phone:phone,email:email,pass:pass}));
+  localStorage.setItem("helix_loggedin", "yes");
+  alert("Welcome "+name+"! Account created.");
+  window.location.href="index.html";
+}
+</script>
+</body></html>
