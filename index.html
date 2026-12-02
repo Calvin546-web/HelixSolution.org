@@ -4,24 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Helix Solution - Electronics Store | Worldwide Delivery</title>
-<!-- PART 1 - PayPal SDK - Only once per page -->
 <script src="https://www.paypal.com/sdk/js?client-id=BAAQbG5YzkWpx572LHXR91KgZjGdKBE69RY15AdUZIyMr0vyjMqXMTprtnmunocAGhi2bzye20DvbrjlBA&components=hosted-buttons&disable-funding=venmo&currency=USD"></script>
 <style>
 *{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f4f4f4;color:#222;padding-bottom:80px}
 header{background:#0a0a23;color:#fff;padding:20px;text-align:center}
 header h1{margin:0;font-size:30px}header p{color:#00d084;margin:5px 0}
-.topbar{display:flex;justify-content:center;gap:10px;padding:12px;background:#fff;flex-wrap:wrap}
-.topbar button{padding:10px 18px;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
-.btn-home,.btn-login{background:#0a0a23;color:#fff}.btn-reg{background:#25D366;color:#fff}.btn-out{background:#ff4444;color:#fff}
+.topbar{display:flex;justify-content:center;gap:10px;padding:12px;background:#fff;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.topbar button{padding:10px 16px;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
+.btn-home,.btn-login{background:#0a0a23;color:#fff}.btn-reg{background:#25D366;color:#fff}.btn-out{background:#ff4444;color:#fff}.btn-cart{background:#ffcc00;color:#000}
 #welcome{text-align:center;padding:10px;font-weight:bold;background:#e8ffe8;display:none}
 .page{display:none}.page.active{display:block}
-.pay-box{background:#fff;max-width:800px;margin:15px auto;padding:18px;border-radius:15px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+.pay-box{background:#fff;max-width:800px;margin:25px auto;padding:18px;border-radius:15px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
 .pay-btn{display:block;background:#0070ba;color:#fff;text-decoration:none;padding:15px;border-radius:10px;font-weight:bold;font-size:17px;margin-top:10px}
 .searchbar{max-width:800px;margin:15px auto;padding:0 15px}.searchbar input{width:100%;padding:14px;border-radius:10px;border:1px solid #ddd;font-size:16px}
 .cats{display:flex;gap:8px;flex-wrap:wrap;padding:10px 15px;justify-content:center}
 .cats button{padding:10px 18px;border:none;border-radius:20px;background:#fff;cursor:pointer;font-weight:bold}
 .cats button.active{background:#0a0a23;color:#fff}
-.container{max-width:1000px;margin:0 auto;padding:10px 15px 30px}
+.container{max-width:1000px;margin:0 auto;padding:10px 15px 10px}
 .section-title{font-size:22px;font-weight:bold;margin:20px 0 10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
@@ -31,14 +30,18 @@ header h1{margin:0;font-size:30px}header p{color:#00d084;margin:5px 0}
 .badge{background:#ffcc00;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
 .badge2{background:#7b2fff;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
 select{width:100%;padding:11px;border-radius:8px;margin:8px 0}
-.btn{display:block;background:#25D366;color:#fff;text-decoration:none;padding:13px;border-radius:10px;font-weight:bold;margin-top:8px;text-align:center}
+.btn{display:block;background:#25D366;color:#fff;text-decoration:none;padding:13px;border-radius:10px;font-weight:bold;margin-top:8px;text-align:center;border:none;cursor:pointer;width:100%}
+.btn-dark{background:#0a0a23}.btn-yellow{background:#ffcc00;color:#000}
 .desc{font-size:13px;color:#555;text-align:left;line-height:1.5}
-.box{max-width:400px;margin:30px auto;background:#fff;padding:20px;border-radius:15px;text-align:center}
+.box{max-width:500px;margin:20px auto;background:#fff;padding:20px;border-radius:15px;text-align:center}
 .box input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ddd}
 footer{text-align:center;padding:25px;color:#666;background:#fff}
 .link{color:#0a0a23;cursor:pointer;text-decoration:underline}
 .wa-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;text-decoration:none;padding:15px 20px;border-radius:50px;font-weight:bold;font-size:16px;box-shadow:0 5px 15px rgba(0,0,0,0.3);z-index:999}
 .world-banner{background:#25D366;color:#fff;text-align:center;padding:12px;font-weight:bold}
+.cart-item{background:#f9f9f9;padding:12px;border-radius:10px;margin:10px 0;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cart-item button{background:#ff4444;color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer}
+.total{font-size:22px;font-weight:bold;margin:15px 0}
 </style>
 </head>
 <body>
@@ -51,28 +54,16 @@ footer{text-align:center;padding:25px;color:#666;background:#fff}
 <div class="world-banner">🌍 WE SELL WORLDWIDE | 💳 We Accept Credit / Debit Card (Visa, Mastercard)</div>
 
 <div class="topbar">
-<button class="btn-home" onclick="showPage('home')">🏠 Home / Store</button>
+<button class="btn-home" onclick="showPage('home')">🏠 Store</button>
+<button class="btn-cart" onclick="showPage('cart')">🛒 Cart (<span id="cartCount">0</span>)</button>
 <button class="btn-login" onclick="showPage('login')">Login</button>
 <button class="btn-reg" onclick="showPage('register')">Register</button>
 <button class="btn-out" onclick="logout()" id="logoutBtn" style="display:none">Logout</button>
 </div>
 <div id="welcome"></div>
 
+<!-- HOME / STORE -->
 <div id="home" class="page active">
-
-<!-- PAYMENT SECTION - PAYPAL HOSTED BUTTON -->
-<div class="pay-box">
-<h3>💳 Mode of Payment</h3>
-<p>We accept <b>Credit Card / Debit Card</b> - Visa, Mastercard<br>
-Secure Payment via PayPal | You can pay as Guest, no PayPal account needed<br>
-Worldwide Customers Welcome</p>
-<!-- PART 2 - PayPal Button -->
-<div id="paypal-container-9A5MZ8NEBJ65U"></div>
-<script>paypal.HostedButtons({hostedButtonId: "9A5MZ8NEBJ65U"}).render("#paypal-container-9A5MZ8NEBJ65U")</script>
-<a class="pay-btn" style="background:#25D366" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20to%20pay%20with%20card" target="_blank">💬 Or Ask for Payment Link on WhatsApp</a>
-<p style="font-size:12px;color:#777">After payment, send screenshot on WhatsApp for fast delivery. 🔒 100% Secure via PayPal</p>
-</div>
-
 <div class="searchbar"><input id="search" onkeyup="filterProducts()" placeholder="🔍 Search for phones, laptops, TVs, accessories..."></div>
 <div class="cats">
 <button class="active" onclick="showCat('all',this)">All</button>
@@ -83,45 +74,4 @@ Worldwide Customers Welcome</p>
 </div>
 
 <div class="container">
-<div class="section-title">🔥 Featured - Samsung Galaxy S26 Series</div>
-<div class="grid">
-<div class="card product" data-cat="phones" data-name="samsung galaxy s26">
-<span class="badge">NEW ARRIVAL</span>
-<img src="https://i.blogs.es/ca7769/galaxy_s26_2/650_1200.webp">
-<h3>Samsung Galaxy S26</h3>
-<p class="desc">Brand New | Sealed | 1 Year Warranty | Free Cover + Protector | Worldwide Delivery</p>
-<select id="s26select" onchange="updS26()"><option value="256GB - $849">256GB - $849</option><option value="512GB - $1,499">512GB - $1,499</option><option value="1TB - $1,599">1TB - $1,599</option></select>
-<div class="price" id="s26price">$849</div>
-<a class="btn" id="s26wa" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20Galaxy%20S26%20256GB" target="_blank">Order on WhatsApp</a>
-<p style="margin:12px 0 5px;font-weight:bold">💳 Or Pay Now with Card:</p>
-<div id="paypal-container-S26"></div>
-<script>paypal.HostedButtons({hostedButtonId: "9A5MZ8NEBJ65U"}).render("#paypal-container-S26")</script>
-</div>
-
-<div class="card product" data-cat="phones" data-name="samsung galaxy s26 ultra">
-<span class="badge2">ULTRA FLAGSHIP</span>
-<img src="https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s26-ultra-3.jpg">
-<h3>Samsung Galaxy S26 Ultra</h3>
-<p class="desc">AI phone with Snapdragon 8 Elite Gen 5, 200MP Camera, 6.9" QHD+ 144Hz, 5000mAh 45W, 12GB RAM, S Pen, World's First Privacy Display. Android 16 | 200MP + 50MP + 50MP + 10MP Rear | 12MP Front | 5G</p>
-<select id="ultselect" onchange="updUltra()"><option value="256GB">256GB - 12GB RAM</option><option value="512GB">512GB - 12GB RAM</option><option value="1TB">1TB - 12GB RAM</option></select>
-<div class="price">Ask for Best Price</div>
-<a class="btn" id="ultwa" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20Galaxy%20S26%20Ultra%20256GB" target="_blank">Order Ultra on WhatsApp</a>
-<p style="margin:12px 0 5px;font-weight:bold">💳 Or Pay Now with Card:</p>
-<div id="paypal-container-ULTRA"></div>
-<script>paypal.HostedButtons({hostedButtonId: "9A5MZ8NEBJ65U"}).render("#paypal-container-ULTRA")</script>
-</div>
-</div>
-
-<div class="section-title">📱 More Phones</div>
-<div class="grid">
-<div class="card product" data-cat="phones" data-name="iphone tecno infinix redmi"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"><h3>iPhone / Tecno / Infinix / Redmi</h3><p class="desc">All brands in stock.</p><div class="price">From $99</div><a class="btn" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20to%20ask%20about%20phones" target="_blank">Ask Price on WhatsApp</a></div>
-<div class="card product" data-cat="phones" data-name="samsung a series"><img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600"><h3>Samsung Galaxy A Series</h3><p class="desc">Galaxy A05, A15, A25, A55</p><div class="price">From $129</div><a class="btn" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20Samsung%20A%20Series" target="_blank">Order on WhatsApp</a></div>
-</div>
-<div class="section-title">💻 Laptops</div>
-<div class="grid">
-<div class="card product" data-cat="laptops" data-name="hp laptop"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"><h3>HP Laptops</h3><p class="desc">Core i5 / i7, 8GB / 16GB RAM, 256GB / 512GB SSD.</p><div class="price">From $299</div><a class="btn" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20HP%20Laptop" target="_blank">Order on WhatsApp</a></div>
-<div class="card product" data-cat="laptops" data-name="lenovo dell laptop"><img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600"><h3>Lenovo & Dell Laptops</h3><p class="desc">IdeaPad, ThinkPad, Latitude & Inspiron.</p><div class="price">From $279</div><a class="btn" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20Lenovo%20or%20Dell%20Laptop" target="_blank">Order on WhatsApp</a></div>
-</div>
-<div class="section-title">📺 TVs & Audio</div>
-<div class="grid">
-<div class="card product" data-cat="tvs" data-name="hisense smart tv"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600"><h3>Smart TVs</h3><p class="desc">32", 43", 55", 65" Smart TV - Netflix, YouTube, WiFi.</p><div class="price">From $189</div><a class="btn" href="https://wa.me/254773903266
+<div class="
