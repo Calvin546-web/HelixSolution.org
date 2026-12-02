@@ -3,29 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Helix Solution - Electronics Store | Worldwide Delivery</title>
-<script src="https://www.paypal.com/sdk/js?client-id=BAAQbG5YzkWpx572LHXR91KgZjGdKBE69RY15AdUZIyMr0vyjMqXMTprtnmunocAGhi2bzye20DvbrjlBA&components=hosted-buttons&disable-funding=venmo&currency=USD"></script>
+<title>Helix Solution - Electronics Store</title>
 <style>
 *{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f4f4f4;color:#222;padding-bottom:80px}
 header{background:#0a0a23;color:#fff;padding:20px;text-align:center}
 header h1{margin:0;font-size:30px}header p{color:#00d084;margin:5px 0}
 .topbar{display:flex;justify-content:center;gap:10px;padding:12px;background:#fff;flex-wrap:wrap;position:sticky;top:0;z-index:20}
-.topbar button{padding:12px 16px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;font-size:15px}
-.btn-home,.btn-login{background:#0a0a23;color:#fff}.btn-reg{background:#25D366;color:#fff}.btn-out{background:#ff4444;color:#fff}.btn-cart{background:#ffcc00;color:#000}
-#welcome{text-align:center;padding:10px;font-weight:bold;background:#e8ffe8;display:none}
+.topbar a{padding:12px 16px;border-radius:8px;font-weight:bold;text-decoration:none;font-size:15px;display:inline-block}
+.btn-home,.btn-login{background:#0a0a23;color:#fff}.btn-reg{background:#25D366;color:#fff}.btn-cart{background:#ffcc00;color:#000}
 .page{display:none}.page.active{display:block}
-.pay-box{background:#fff;max-width:800px;margin:25px auto;padding:18px;border-radius:15px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
-.searchbar{max-width:800px;margin:15px auto;padding:0 15px}.searchbar input{width:100%;padding:14px;border-radius:10px;border:1px solid #ddd;font-size:16px}
+#home{display:block}
+.searchbar{max-width:800px;margin:15px auto;padding:0 15px}.searchbar input{width:100%;padding:14px;border-radius:10px;border:1px solid #ddd}
 .cats{display:flex;gap:8px;flex-wrap:wrap;padding:10px 15px;justify-content:center}
 .cats button{padding:10px 18px;border:none;border-radius:20px;background:#fff;cursor:pointer;font-weight:bold}
 .cats button.active{background:#0a0a23;color:#fff}
-.container{max-width:1000px;margin:0 auto;padding:10px 15px 10px}
-.section-title{font-size:22px;font-weight:bold;margin:20px 0 10px}
+.container{max-width:1000px;margin:0 auto;padding:10px 15px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
-.card{background:#fff;border-radius:15px;padding:15px;box-shadow:0 4px 12px rgba(0,0,0,0.08);text-align:center}
+.card{background:#fff;border-radius:15px;padding:15px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .card img{width:100%;height:200px;object-fit:cover;border-radius:12px}
-.price{font-size:20px;font-weight:bold;color:#0a0a23;margin:8px 0}
+.price{font-size:20px;font-weight:bold}
 .badge{background:#ffcc00;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
 .badge2{background:#7b2fff;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
 select{width:100%;padding:11px;border-radius:8px;margin:8px 0}
@@ -35,72 +32,111 @@ select{width:100%;padding:11px;border-radius:8px;margin:8px 0}
 .box{max-width:500px;margin:20px auto;background:#fff;padding:20px;border-radius:15px;text-align:center}
 .box input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ddd}
 footer{text-align:center;padding:25px;color:#666;background:#fff}
-.link{color:#0a0a23;cursor:pointer;text-decoration:underline}
-.wa-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;text-decoration:none;padding:15px 20px;border-radius:50px;font-weight:bold;font-size:16px;box-shadow:0 5px 15px rgba(0,0,0,0.3);z-index:999}
+.wa-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;text-decoration:none;padding:15px 20px;border-radius:50px;font-weight:bold;z-index:999}
 .world-banner{background:#25D366;color:#fff;text-align:center;padding:12px;font-weight:bold}
-.cart-item{background:#f9f9f9;padding:12px;border-radius:10px;margin:10px 0;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.cart-item button{background:#ff4444;color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer}
+.cart-item{background:#f9f9f9;padding:12px;border-radius:10px;margin:10px 0;text-align:left;display:flex;justify-content:space-between;gap:10px}
 .total{font-size:22px;font-weight:bold;margin:15px 0}
 </style>
 </head>
 <body>
 
-<header>
-<h1>HELIX SOLUTION</h1>
-<p>Electronics Store | We Deliver Worldwide 🌍</p>
-<p>Contact Us Only On WhatsApp: +254 773 903 266</p>
-</header>
-<div class="world-banner">🌍 WE SELL WORLDWIDE | 💳 We Accept Credit / Debit Card (Visa, Mastercard)</div>
+<header><h1>HELIX SOLUTION</h1><p>Electronics Store | We Deliver Worldwide 🌍</p><p>WhatsApp Only: +254 773 903 266</p></header>
+<div class="world-banner">🌍 WE SELL WORLDWIDE | 💳 Credit / Debit Card (Visa, Mastercard)</div>
 
+<!-- THESE ARE LINKS NOW, NOT JS BUTTONS - THEY MUST WORK -->
 <div class="topbar">
-<button class="btn-home" type="button" onclick="showPage('home')">🏠 Store</button>
-<button class="btn-cart" type="button" onclick="showPage('cart')">🛒 Cart (<span id="cartCount">0</span>)</button>
-<button class="btn-login" type="button" onclick="showPage('login')">Login</button>
-<button class="btn-reg" type="button" onclick="showPage('register')">Register</button>
-<button class="btn-out" type="button" onclick="logout()" id="logoutBtn" style="display:none">Logout</button>
+<a class="btn-home" href="#home" onclick="go('home');return false;">🏠 Store</a>
+<a class="btn-cart" href="#cart" onclick="go('cart');return false;">🛒 Cart (<span id="cartCount">0</span>)</a>
+<a class="btn-login" href="#login" onclick="go('login');return false;">Login</a>
+<a class="btn-reg" href="#register" onclick="go('register');return false;">Register</a>
 </div>
-<div id="welcome"></div>
+<div id="welcome" style="display:none;text-align:center;padding:10px;background:#e8ffe8;font-weight:bold"></div>
 
-<!-- HOME -->
-<div id="home" class="page active">
-<div class="searchbar"><input id="search" onkeyup="filterProducts()" placeholder="🔍 Search for phones, laptops, TVs, accessories..."></div>
+<div id="home" class="page">
+<div class="searchbar"><input id="search" oninput="filterProducts()" placeholder="🔍 Search..."></div>
 <div class="cats">
-<button class="active" type="button" onclick="showCat('all',this)">All</button>
-<button type="button" onclick="showCat('phones',this)">📱 Phones</button>
-<button type="button" onclick="showCat('laptops',this)">💻 Laptops</button>
-<button type="button" onclick="showCat('tvs',this)">📺 TVs & Audio</button>
-<button type="button" onclick="showCat('accessories',this)">🎧 Accessories</button>
+<button class="active" onclick="showCat('all',this)">All</button>
+<button onclick="showCat('phones',this)">📱 Phones</button>
+<button onclick="showCat('laptops',this)">💻 Laptops</button>
+<button onclick="showCat('tvs',this)">📺 TVs</button>
+<button onclick="showCat('accessories',this)">🎧 Accessories</button>
 </div>
 <div class="container">
-<div class="section-title">🔥 Featured - Samsung Galaxy S26 Series</div>
 <div class="grid">
-<div class="card product" data-cat="phones" data-name="samsung galaxy s26">
-<span class="badge">NEW ARRIVAL</span>
-<img src="https://i.blogs.es/ca7769/galaxy_s26_2/650_1200.webp">
-<h3>Samsung Galaxy S26</h3>
-<p class="desc">Brand New | Sealed | 1 Year Warranty | Free Cover + Protector | Worldwide Delivery</p>
-<select id="s26select"><option value="256GB - 849">256GB - $849</option><option value="512GB - 1499">512GB - $1,499</option><option value="1TB - 1599">1TB - $1,599</option></select>
-<div class="price" id="s26price">$849</div>
-<button class="btn btn-yellow" type="button" onclick="addToCartFromSelect('s26select','Samsung Galaxy S26')">🛒 Add to Cart</button>
-<button class="btn" type="button" onclick="orderWhatsApp('Galaxy S26')">Order on WhatsApp</button>
+<div class="card product" data-cat="phones" data-name="samsung galaxy s26"><span class="badge">NEW</span><img src="https://i.blogs.es/ca7769/galaxy_s26_2/650_1200.webp"><h3>Samsung Galaxy S26</h3><p class="desc">Brand New | Sealed | 1 Year Warranty</p><select id="s26select"><option value="256GB - 849">256GB - $849</option><option value="512GB - 1499">512GB - $1,499</option><option value="1TB - 1599">1TB - $1,599</option></select><div class="price">$849</div><button class="btn btn-yellow" onclick="addToCartFromSelect('s26select','Samsung Galaxy S26')">🛒 Add to Cart</button><button class="btn" onclick="orderWhatsApp('Galaxy S26')">Order on WhatsApp</button></div>
+<div class="card product" data-cat="phones" data-name="samsung galaxy s26 ultra"><span class="badge2">ULTRA</span><img src="https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s26-ultra-3.jpg"><h3>Samsung Galaxy S26 Ultra</h3><p class="desc">200MP Camera, 6.9" 144Hz, 5000mAh, S Pen, 5G</p><select id="ultselect"><option value="256GB - 1199">256GB - $1,199</option><option value="512GB - 1299">512GB - $1,299</option><option value="1TB - 1499">1TB - $1,499</option></select><div class="price">$1,199</div><button class="btn btn-yellow" onclick="addToCartFromSelect('ultselect','Samsung Galaxy S26 Ultra')">🛒 Add to Cart</button><button class="btn" onclick="orderWhatsApp('Galaxy S26 Ultra')">Order on WhatsApp</button></div>
 </div>
-<div class="card product" data-cat="phones" data-name="samsung galaxy s26 ultra">
-<span class="badge2">ULTRA FLAGSHIP</span>
-<img src="https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s26-ultra-3.jpg">
-<h3>Samsung Galaxy S26 Ultra</h3>
-<p class="desc">AI phone with Snapdragon 8 Elite Gen 5, 200MP Camera, 6.9" QHD+ 144Hz, 5000mAh 45W, 12GB RAM, S Pen, World's First Privacy Display. Android 16 | 200MP + 50MP + 50MP + 10MP Rear | 12MP Front | 5G</p>
-<select id="ultselect"><option value="256GB - 1199">256GB - $1,199</option><option value="512GB - 1299">512GB - $1,299</option><option value="1TB - 1499">1TB - $1,499</option></select>
-<div class="price" id="ultprice">$1,199</div>
-<button class="btn btn-yellow" type="button" onclick="addToCartFromSelect('ultselect','Samsung Galaxy S26 Ultra')">🛒 Add to Cart</button>
-<button class="btn" type="button" onclick="orderWhatsApp('Galaxy S26 Ultra')">Order on WhatsApp</button>
+<div class="grid" style="margin-top:15px">
+<div class="card product" data-cat="phones" data-name="iphone tecno"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"><h3>iPhone / Tecno / Infinix</h3><div class="price">From $99</div><button class="btn btn-yellow" onclick="addToCart('iPhone / Tecno',99)">🛒 Add to Cart</button></div>
+<div class="card product" data-cat="laptops" data-name="hp laptop"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"><h3>HP Laptops</h3><div class="price">From $299</div><button class="btn btn-yellow" onclick="addToCart('HP Laptop',299)">🛒 Add to Cart</button></div>
+<div class="card product" data-cat="tvs" data-name="smart tv"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600"><h3>Smart TVs</h3><div class="price">From $189</div><button class="btn btn-yellow" onclick="addToCart('Smart TV',189)">🛒 Add to Cart</button></div>
+<div class="card product" data-cat="accessories" data-name="earphones"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600"><h3>Earphones & AirPods</h3><div class="price">From $9</div><button class="btn btn-yellow" onclick="addToCart('Earphones',9)">🛒 Add to Cart</button></div>
 </div>
 </div>
-<div class="section-title">📱 More Phones</div>
-<div class="grid">
-<div class="card product" data-cat="phones" data-name="iphone tecno infinix redmi"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"><h3>iPhone / Tecno / Infinix / Redmi</h3><p class="desc">All brands in stock.</p><div class="price">From $99</div><button class="btn btn-yellow" type="button" onclick="addToCart('iPhone / Tecno / Infinix / Redmi',99)">🛒 Add to Cart</button><button class="btn" type="button" onclick="orderWhatsApp('iPhone / Tecno / Infinix')">Order on WhatsApp</button></div>
-<div class="card product" data-cat="phones" data-name="samsung a series"><img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600"><h3>Samsung Galaxy A Series</h3><p class="desc">Galaxy A05, A15, A25, A55</p><div class="price">From $129</div><button class="btn btn-yellow" type="button" onclick="addToCart('Samsung Galaxy A Series',129)">🛒 Add to Cart</button><button class="btn" type="button" onclick="orderWhatsApp('Samsung A Series')">Order on WhatsApp</button></div>
 </div>
-<div class="section-title">💻 Laptops</div>
-<div class="grid">
-<div class="card product" data-cat="laptops" data-name="hp laptop"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"><h3>HP Laptops</h3><p class="desc">Core i5 / i7, 8GB / 16GB RAM, 256GB / 512GB SSD.</p><div class="price">From $299</div><button class="btn btn-yellow" type="button" onclick="addToCart('HP Laptop',299)">🛒 Add to Cart</button><button class="btn" type="button" onclick="orderWhatsApp('HP Laptop')">Order on WhatsApp</button></div>
-<div class="card product" data-cat="laptops" data-name="lenovo dell laptop"><img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600"><h3>Lenovo & Dell Laptops</h3><p class="desc">IdeaPad, ThinkPad, Latitude & Inspiron.</
+
+<div id="cart" class="page"><div class="box"><h3>🛒 Your Cart</h3><div id="cartItems"></div><div class="total" id="cartTotal"></div><button class="btn btn-dark" onclick="go('checkout')">✅ Checkout & Pay →</button><button class="btn" onclick="checkoutWhatsApp()">💬 Checkout on WhatsApp</button><br><a href="#home" onclick="go('home');return false;">← Continue Shopping</a></div></div>
+
+<div id="checkout" class="page"><div class="box"><h3>✅ Checkout</h3><div id="checkoutItems"></div><div class="total" id="checkoutTotal"></div><input id="custName" placeholder="Your Full Name"><input id="custCountry" placeholder="Your Country / City"><input id="custWhatsApp" placeholder="Your WhatsApp Number"><h3>💳 Mode of Payment</h3><p>Credit / Debit Card - Visa, Mastercard via PayPal<br>Pay as Guest, no PayPal account needed</p><p style="background:#fff3cd;padding:10px;border-radius:8px;font-size:13px">Enter your Total Amount in the PayPal box below.</p><div id="paypal-container-9A5MZ8NEBJ65U"></div><button class="btn" onclick="checkoutWhatsApp()">💬 Or Confirm on WhatsApp</button><br><a href="#cart" onclick="go('cart');return false;">← Back to Cart</a></div></div>
+
+<div id="register" class="page"><div class="box"><h3>Create Account</h3><input id="regName" placeholder="Full Name"><input id="regPhone" placeholder="Phone / WhatsApp"><input id="regEmail" placeholder="Email"><input id="regPass" type="password" placeholder="Password"><button class="btn" onclick="register()">Create Account</button><br><a href="#login" onclick="go('login');return false;">Login here</a> | <a href="#home" onclick="go('home');return false;">← Store</a></div></div>
+
+<div id="login" class="page"><div class="box"><h3>Login</h3><input id="logEmail" placeholder="Email"><input id="logPass" type="password" placeholder="Password"><button class="btn btn-dark" onclick="login()">Login</button><br><a href="#register" onclick="go('register');return false;">Register here</a> | <a href="#home" onclick="go('home');return false;">← Store</a></div></div>
+
+<a class="wa-float" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20to%20order" target="_blank">💬 Chat on WhatsApp</a>
+<footer><b>HELIX SOLUTION</b><br>Kiminini, Kenya | WhatsApp: +254 773 903 266<br>🌍 Worldwide | 💳 Card via PayPal<br>© 2026 Helix Solution</footer>
+
+<!-- ALL SCRIPTS AT BOTTOM, PAYPAL LAST SO IT CANNOT BREAK BUTTONS -->
+<script>
+function go(id){
+  var pages=document.querySelectorAll('.page');
+  for(var i=0;i<pages.length;i++){ pages[i].style.display='none'; }
+  var t=document.getElementById(id);
+  if(t) t.style.display='block';
+  window.location.hash=id;
+  window.scrollTo(0,0);
+  if(id==='cart'||id==='checkout'){ updateCartUI(); }
+  if(id==='checkout'){ loadPaypal(); }
+  return false;
+}
+var cart=[];
+try{ cart=JSON.parse(localStorage.getItem("helix_cart")||"[]"); }catch(e){ cart=[]; }
+var paypalLoaded=false;
+function loadPaypal(){
+  if(paypalLoaded) return;
+  if(typeof paypal==='undefined'){ return; }
+  try{ paypal.HostedButtons({hostedButtonId:"9A5MZ8NEBJ65U"}).render("#paypal-container-9A5MZ8NEBJ65U"); paypalLoaded=true; }catch(e){}
+}
+function saveCart(){ try{ localStorage.setItem("helix_cart",JSON.stringify(cart)); }catch(e){} updateCartUI(); }
+function addToCart(n,p){ cart.push({name:n,price:p}); saveCart(); alert(n+" added to cart 🛒"); }
+function addToCartFromSelect(sel,base){ var el=document.getElementById(sel); var parts=el.value.split(" - "); addToCart(base+" "+parts[0], parseFloat(parts[1])); }
+function removeItem(i){ cart.splice(i,1); saveCart(); }
+function getTotal(){ var t=0; for(var i=0;i<cart.length;i++) t+=cart[i].price; return t; }
+function updateCartUI(){
+  document.getElementById("cartCount").innerText=cart.length;
+  var html=""; if(cart.length===0) html="<p>Cart is empty</p>";
+  else for(var i=0;i<cart.length;i++) html+='<div class="cart-item"><span><b>'+cart[i].name+'</b><br>$'+cart[i].price+'</span><button onclick="removeItem('+i+')">Remove</button></div>';
+  document.getElementById("cartItems").innerHTML=html;
+  document.getElementById("cartTotal").innerText=cart.length?"Total: $"+getTotal():"";
+  document.getElementById("checkoutItems").innerHTML=html;
+  document.getElementById("checkoutTotal").innerText=cart.length?"Total to Pay: $"+getTotal()+" USD":"Cart is empty";
+}
+function orderWhatsApp(p){ window.open("https://wa.me/254773903266?text="+encodeURIComponent("Hi Helix Solution! I want "+p),"_blank"); }
+function checkoutWhatsApp(){
+  if(cart.length===0){ alert("Cart is empty"); return; }
+  var m="Hi Helix Solution! I want to order:\n";
+  for(var i=0;i<cart.length;i++) m+="- "+cart[i].name+" - $"+cart[i].price+"\n";
+  m+="Total: $"+getTotal();
+  window.open("https://wa.me/254773903266?text="+encodeURIComponent(m),"_blank");
+}
+function showCat(cat,btn){ var b=document.querySelectorAll('.cats button'); for(var i=0;i<b.length;i++) b[i].classList.remove('active'); btn.classList.add('active'); var p=document.querySelectorAll('.product'); for(var j=0;j<p.length;j++) p[j].style.display=(cat==='all'||p[j].dataset.cat===cat)?'block':'none'; }
+function filterProducts(){ var q=document.getElementById("search").value.toLowerCase(); var p=document.querySelectorAll('.product'); for(var i=0;i<p.length;i++) p[i].style.display=p[i].dataset.name.indexOf(q)>-1?'block':'none'; }
+function register(){ var n=document.getElementById("regName").value; var ph=document.getElementById("regPhone").value; var e=document.getElementById("regEmail").value; var pw=document.getElementById("regPass").value; if(!n||!ph||!e||!pw){alert("Fill all fields");return;} try{ localStorage.setItem("helix_user",JSON.stringify({name:n,phone:ph,email:e,pass:pw})); }catch(e){} alert("Welcome "+n+"!"); go('home'); }
+function login(){ var e=document.getElementById("logEmail").value; var pw=document.getElementById("logPass").value; var u=null; try{ u=JSON.parse(localStorage.getItem("helix_user")||"null"); }catch(e){} if(u && u.email===e && u.pass===pw){ alert("Welcome back "+u.name); go('home'); } else alert("Wrong email/password. Register first."); }
+// Open correct page if link has #cart etc
+if(window.location.hash){ var h=window.location.hash.replace('#',''); if(document.getElementById(h)) go(h); }
+updateCartUI();
+</script>
+<script src="https://www.paypal.com/sdk/js?client-id=BAAQbG5YzkWpx572LHXR91KgZjGdKBE69RY15AdUZIyMr0vyjMqXMTprtnmunocAGhi2bzye20DvbrjlBA&components=hosted-buttons&disable-funding=venmo&currency=USD"></script>
+</body>
+</html>
