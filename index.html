@@ -1,1 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helix Solution - Samsung Galaxy S26 & S26 Ultra</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f4f4;color:#222}
+header{background:#0a0a23;color:white;padding:25px;text-align:center}
+header h1{margin:0;font-size:32px}
+header p{color:#00d084}
+.container{max-width:800px;margin:20px auto;padding:15px}
+.card{background:white;border-radius:15px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,0.1);text-align:center;margin-bottom:25px}
+.main-img{width:100%;max-width:380px;border-radius:12px}
+.gallery{display:flex;gap:10px;justify-content:center;margin:15px 0;flex-wrap:wrap}
+.gallery img{width:30%;border-radius:10px;cursor:pointer;border:2px solid #eee}
+.price{font-size:28px;font-weight:bold;color:#0a0a23;margin:10px 0}
+select{padding:12px;width:100%;font-size:16px;border-radius:8px;margin:10px 0}
+.btn{display:block;background:#25D366;color:white;text-decoration:none;padding:15px;border-radius:10px;font-weight:bold;font-size:18px;margin-top:10px}
+.btn2{background:#0a0a23}
+.features,.specs{text-align:left;margin-top:15px}
+.features li,.specs li{margin:8px 0}
+footer{text-align:center;padding:20px;color:#666;font-size:14px}
+.badge{background:#ffcc00;color:#000;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold}
+.badge2{background:#7b2fff;color:white;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold}
+.spec-box{background:#f9f9ff;padding:15px;border-radius:10px;text-align:left;font-size:14px}
+</style>
+</head>
+<body>
 
+<header>
+<h1>HELIX SOLUTION</h1>
+<p>Best Deals in Kiminini | Fast Delivery</p>
+<p>📞 +254 773 903 266</p>
+</header>
+
+<div class="container">
+
+<!-- PRODUCT 1 : S26 -->
+<div class="card">
+<span class="badge">🔥 NEW ARRIVAL</span>
+<h2>Samsung Galaxy S26</h2>
+<p>Brand New | Sealed | With Warranty</p>
+<img src="https://i.blogs.es/ca7769/galaxy_s26_2/650_1200.webp" class="main-img" alt="Galaxy S26">
+<div class="gallery">
+<img src="https://i.blogs.es/ca7769/galaxy_s26_2/650_1200.webp" onclick="this.parentElement.previousElementSibling.src=this.src">
+<img src="https://www.androidheadlines.com/wp-content/uploads/2026/02/Samsung-Galaxy-S26-official-image-10-scaled.webp" onclick="this.parentElement.previousElementSibling.src=this.src">
+<img src="https://www.getorchard.com/cdn/shop/files/galaxy-s26.png?v=1775844555&width=1200" onclick="this.parentElement.previousElementSibling.src=this.src">
+</div>
+<label><b>Choose Storage:</b></label>
+<select id="storage1" onchange="updatePrice1()">
+<option value="256GB - $849">256GB - $849</option>
+<option value="512GB - $1,499">512GB - $1,499</option>
+<option value="1TB - $1,599">1TB - $1,599</option>
+</select>
+<div class="price" id="price1">$849</div>
+<a class="btn" id="wa1" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20Galaxy%20S26%20256GB%20-%20%24849" target="_blank">Order S26 on WhatsApp</a>
+</div>
+
+<!-- PRODUCT 2 : S26 ULTRA -->
+<div class="card">
+<span class="badge2">⭐ ULTRA - FLAGSHIP</span>
+<h2>Samsung Galaxy S26 Ultra</h2>
+<p>Meet Galaxy S26 Ultra, an AI phone featuring a customized processor that transforms your experience, our brightest camera system and the world's first built-in Privacy Display on mobile — all in the palm of your hand to enhance your everyday life.</p>
+
+<img src="https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s26-ultra-3.jpg" class="main-img" alt="Galaxy S26 Ultra">
+<div class="gallery">
+<img src="https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s26-ultra-3.jpg" onclick="this.parentElement.previousElementSibling.src=this.src">
+<img src="https://mobileinto.com/images/largepic/large_samsung-galaxy-s26-ultra_3.jpg" onclick="this.parentElement.previousElementSibling.src=this.src">
+<img src="https://static.hub.91mobiles.com/wp-content/uploads/sites/9/2026/03/Galaxy-S26-Ultra-Featured.jpg?tr=q-70,w-450,pr-true" onclick="this.parentElement.previousElementSibling.src=this.src">
+</div>
+
+<p><b>Built for demanding sessions</b> — whether you're running heavy-spec games or using Galaxy AI. Powered by Snapdragon® 8 Elite Gen 5 for Galaxy, it delivers amplified gaming performance with fast, smooth and highly responsive gameplay.</p>
+<p>The display's color depth processing precision makes a leap by 4 times, leveraging our advanced mobile Digital Natural Image engine (mDNIe) to ensure you see color and gradation exactly as the creator intended.</p>
+
+<div class="spec-box">
+<h3>Specs - Galaxy S26 Ultra</h3>
+<ul class="specs">
+<li><b>Model:</b> Samsung Galaxy S26 Ultra</li>
+<li><b>OS:</b> Android 16, One UI 8</li>
+<li><b>Display:</b> 6.9" QHD+ Dynamic AMOLED 2X, 3120 x 1440, 144Hz</li>
+<li><b>Processor:</b> Snapdragon 8 Elite Gen 5 (3nm) Octa-core</li>
+<li><b>RAM + Storage:</b> 12GB RAM + 256GB (Also available in 512GB / 1TB)</
