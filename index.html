@@ -1,83 +1,212 @@
+index html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Helix Solution - Samsung Galaxy S26 & S26 Ultra</title>
+<title>Helix Solution - Electronics Store</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f4f4f4;color:#222}
-header{background:#0a0a23;color:white;padding:25px;text-align:center}
-header h1{margin:0;font-size:32px}
-header p{color:#00d084}
-.container{max-width:800px;margin:20px auto;padding:15px}
-.card{background:white;border-radius:15px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,0.1);text-align:center;margin-bottom:25px}
-.main-img{width:100%;max-width:380px;border-radius:12px}
-.gallery{display:flex;gap:10px;justify-content:center;margin:15px 0;flex-wrap:wrap}
-.gallery img{width:30%;border-radius:10px;cursor:pointer;border:2px solid #eee}
-.price{font-size:28px;font-weight:bold;color:#0a0a23;margin:10px 0}
-select{padding:12px;width:100%;font-size:16px;border-radius:8px;margin:10px 0}
-.btn{display:block;background:#25D366;color:white;text-decoration:none;padding:15px;border-radius:10px;font-weight:bold;font-size:18px;margin-top:10px}
-.btn2{background:#0a0a23}
-.features,.specs{text-align:left;margin-top:15px}
-.features li,.specs li{margin:8px 0}
-footer{text-align:center;padding:20px;color:#666;font-size:14px}
-.badge{background:#ffcc00;color:#000;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold}
-.badge2{background:#7b2fff;color:white;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold}
-.spec-box{background:#f9f9ff;padding:15px;border-radius:10px;text-align:left;font-size:14px}
+*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f4f4f4;color:#222}
+header{background:#0a0a23;color:#fff;padding:20px;text-align:center}
+header h1{margin:0;font-size:30px}header p{color:#00d084;margin:5px 0}
+.topbar{display:flex;justify-content:center;gap:10px;padding:12px;background:#fff;flex-wrap:wrap}
+.topbar button{padding:10px 18px;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
+.btn-home{background:#0a0a23;color:#fff}.btn-login{background:#0a0a23;color:#fff}.btn-reg{background:#25D366;color:#fff}.btn-out{background:#ff4444;color:#fff}
+#welcome{text-align:center;padding:10px;font-weight:bold;background:#e8ffe8;display:none}
+.page{display:none}.page.active{display:block}
+.searchbar{max-width:800px;margin:15px auto;padding:0 15px}.searchbar input{width:100%;padding:14px;border-radius:10px;border:1px solid #ddd;font-size:16px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;padding:10px 15px;justify-content:center}
+.cats button{padding:10px 18px;border:none;border-radius:20px;background:#fff;cursor:pointer;font-weight:bold}
+.cats button.active{background:#0a0a23;color:#fff}
+.container{max-width:1000px;margin:0 auto;padding:10px 15px 30px}
+.section-title{font-size:22px;font-weight:bold;margin:20px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:15px;padding:15px;box-shadow:0 4px 12px rgba(0,0,0,0.08);text-align:center}
+.card img{width:100%;height:200px;object-fit:cover;border-radius:12px}
+.price{font-size:20px;font-weight:bold;color:#0a0a23;margin:8px 0}
+.badge{background:#ffcc00;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.badge2{background:#7b2fff;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+select{width:100%;padding:11px;border-radius:8px;margin:8px 0}
+.btn{display:block;background:#25D366;color:#fff;text-decoration:none;padding:13px;border-radius:10px;font-weight:bold;margin-top:8px;text-align:center}
+.btn2{background:#0a0a23}.btn-full{width:100%;border:none;padding:14px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+.desc{font-size:13px;color:#555;text-align:left;line-height:1.5}
+.box{max-width:400px;margin:30px auto;background:#fff;padding:20px;border-radius:15px;text-align:center}
+.box input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ddd}
+footer{text-align:center;padding:25px;color:#666;background:#fff}
+.link{color:#0a0a23;cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body>
 
 <header>
 <h1>HELIX SOLUTION</h1>
-<p>Best Deals in Kiminini | Fast Delivery</p>
+<p>Electronics Store | Kiminini & Kitale | Pay on Delivery</p>
 <p>📞 +254 773 903 266</p>
 </header>
 
+<div class="topbar">
+<button class="btn-home" onclick="showPage('home')">🏠 Home / Store</button>
+<button class="btn-login" onclick="showPage('login')">Login</button>
+<button class="btn-reg" onclick="showPage('register')">Register</button>
+<button class="btn-out" onclick="logout()" id="logoutBtn" style="display:none">Logout</button>
+</div>
+<div id="welcome"></div>
+
+<!-- ============ HOME / STORE PAGE ============ -->
+<div id="home" class="page active">
+<div class="searchbar"><input id="search" onkeyup="filterProducts()" placeholder="🔍 Search for phones, laptops, TVs, accessories..."></div>
+<div class="cats">
+<button class="active" onclick="showCat('all',this)">All</button>
+<button onclick="showCat('phones',this)">📱 Phones</button>
+<button onclick="showCat('laptops',this)">💻 Laptops</button>
+<button onclick="showCat('tvs',this)">📺 TVs & Audio</button>
+<button onclick="showCat('accessories',this)">🎧 Accessories</button>
+</div>
+
 <div class="container">
-
-<!-- PRODUCT 1 : S26 -->
-<div class="card">
-<span class="badge">🔥 NEW ARRIVAL</span>
-<h2>Samsung Galaxy S26</h2>
-<p>Brand New | Sealed | With Warranty</p>
-<img src="https://i.blogs.es/ca7769/galaxy_s26_2/650_1200.webp" class="main-img" alt="Galaxy S26">
-<div class="gallery">
-<img src="https://i.blogs.es/ca7769/galaxy_s26_2/650_1200.webp" onclick="this.parentElement.previousElementSibling.src=this.src">
-<img src="https://www.androidheadlines.com/wp-content/uploads/2026/02/Samsung-Galaxy-S26-official-image-10-scaled.webp" onclick="this.parentElement.previousElementSibling.src=this.src">
-<img src="https://www.getorchard.com/cdn/shop/files/galaxy-s26.png?v=1775844555&width=1200" onclick="this.parentElement.previousElementSibling.src=this.src">
-</div>
-<label><b>Choose Storage:</b></label>
-<select id="storage1" onchange="updatePrice1()">
-<option value="256GB - $849">256GB - $849</option>
-<option value="512GB - $1,499">512GB - $1,499</option>
-<option value="1TB - $1,599">1TB - $1,599</option>
-</select>
-<div class="price" id="price1">$849</div>
-<a class="btn" id="wa1" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20Galaxy%20S26%20256GB%20-%20%24849" target="_blank">Order S26 on WhatsApp</a>
+<div class="section-title">🔥 Featured - Samsung Galaxy S26 Series</div>
+<div class="grid">
+<div class="card product" data-cat="phones" data-name="samsung galaxy s26">
+<span class="badge">NEW ARRIVAL</span>
+<img src="https://i.blogs.es/ca7769/galaxy_s26_2/650_1200.webp">
+<h3>Samsung Galaxy S26</h3>
+<p class="desc">Brand New | Sealed | 1 Year Warranty | Free Cover + Protector</p>
+<select id="s26select" onchange="updS26()"><option value="256GB - $849">256GB - $849</option><option value="512GB - $1,499">512GB - $1,499</option><option value="1TB - $1,599">1TB - $1,599</option></select>
+<div class="price" id="s26price">$849</div>
+<a class="btn" id="s26wa" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20Galaxy%20S26%20256GB" target="_blank">Order on WhatsApp</a>
 </div>
 
-<!-- PRODUCT 2 : S26 ULTRA -->
-<div class="card">
-<span class="badge2">⭐ ULTRA - FLAGSHIP</span>
-<h2>Samsung Galaxy S26 Ultra</h2>
-<p>Meet Galaxy S26 Ultra, an AI phone featuring a customized processor that transforms your experience, our brightest camera system and the world's first built-in Privacy Display on mobile — all in the palm of your hand to enhance your everyday life.</p>
-
-<img src="https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s26-ultra-3.jpg" class="main-img" alt="Galaxy S26 Ultra">
-<div class="gallery">
-<img src="https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s26-ultra-3.jpg" onclick="this.parentElement.previousElementSibling.src=this.src">
-<img src="https://mobileinto.com/images/largepic/large_samsung-galaxy-s26-ultra_3.jpg" onclick="this.parentElement.previousElementSibling.src=this.src">
-<img src="https://static.hub.91mobiles.com/wp-content/uploads/sites/9/2026/03/Galaxy-S26-Ultra-Featured.jpg?tr=q-70,w-450,pr-true" onclick="this.parentElement.previousElementSibling.src=this.src">
+<div class="card product" data-cat="phones" data-name="samsung galaxy s26 ultra">
+<span class="badge2">ULTRA FLAGSHIP</span>
+<img src="https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s26-ultra-3.jpg">
+<h3>Samsung Galaxy S26 Ultra</h3>
+<p class="desc">AI phone with Snapdragon 8 Elite Gen 5, 200MP Camera, 6.9" QHD+ 144Hz, 5000mAh 45W, 12GB RAM, S Pen, World's First Privacy Display. Android 16 One UI 8 | 200MP + 50MP + 50MP + 10MP Rear | 12MP Front | 5G</p>
+<select id="ultselect" onchange="updUltra()"><option value="256GB">256GB - 12GB RAM</option><option value="512GB">512GB - 12GB RAM</option><option value="1TB">1TB - 12GB RAM</option></select>
+<div class="price">Ask for Best Price</div>
+<a class="btn" id="ultwa" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20Galaxy%20S26%20Ultra%20256GB" target="_blank">Order Ultra on WhatsApp</a>
+</div>
 </div>
 
-<p><b>Built for demanding sessions</b> — whether you're running heavy-spec games or using Galaxy AI. Powered by Snapdragon® 8 Elite Gen 5 for Galaxy, it delivers amplified gaming performance with fast, smooth and highly responsive gameplay.</p>
-<p>The display's color depth processing precision makes a leap by 4 times, leveraging our advanced mobile Digital Natural Image engine (mDNIe) to ensure you see color and gradation exactly as the creator intended.</p>
+<div class="section-title">📱 More Phones</div>
+<div class="grid">
+<div class="card product" data-cat="phones" data-name="iphone tecno infinix redmi"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"><h3>iPhone / Tecno / Infinix / Redmi</h3><p class="desc">All brands in stock. iPhone 13, 14, 15, Tecno Spark, Infinix Hot, Redmi Note.</p><div class="price">From $99</div><a class="btn" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20to%20ask%20about%20phones" target="_blank">Ask Price on WhatsApp</a></div>
+<div class="card product" data-cat="phones" data-name="samsung a series"><img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600"><h3>Samsung Galaxy A Series</h3><p class="desc">Galaxy A05, A15, A25, A55 - Best budget Samsung with warranty.</p><div class="price">From $129</div><a class="btn" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20Samsung%20A%20Series" target="_blank">Order on WhatsApp</a></div>
+</div>
 
-<div class="spec-box">
-<h3>Specs - Galaxy S26 Ultra</h3>
-<ul class="specs">
-<li><b>Model:</b> Samsung Galaxy S26 Ultra</li>
-<li><b>OS:</b> Android 16, One UI 8</li>
-<li><b>Display:</b> 6.9" QHD+ Dynamic AMOLED 2X, 3120 x 1440, 144Hz</li>
-<li><b>Processor:</b> Snapdragon 8 Elite Gen 5 (3nm) Octa-core</li>
-<li><b>RAM + Storage:</b> 12GB RAM + 256GB (Also available in 512GB / 1TB)</
+<div class="section-title">💻 Laptops</div>
+<div class="grid">
+<div class="card product" data-cat="laptops" data-name="hp laptop"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"><h3>HP Laptops - ProBook / EliteBook</h3><p class="desc">Core i5 / i7, 8GB / 16GB RAM, 256GB / 512GB SSD. For school & business.</p><div class="price">From $299</div><a class="btn" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20HP%20Laptop" target="_blank">Order on WhatsApp</a></div>
+<div class="card product" data-cat="laptops" data-name="lenovo dell laptop"><img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600"><h3>Lenovo & Dell Laptops</h3><p class="desc">Lenovo IdeaPad, ThinkPad, Dell Latitude & Inspiron. Genuine with warranty.</p><div class="price">From $279</div><a class="btn" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20Lenovo%20or%20Dell%20Laptop" target="_blank">Order on WhatsApp</a></div>
+</div>
+
+<div class="section-title">📺 TVs & Audio</div>
+<div class="grid">
+<div class="card product" data-cat="tvs" data-name="hisense smart tv"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600"><h3>Smart TVs - Hisense, Samsung, LG</h3><p class="desc">32", 43", 55", 65" Smart TV - Netflix, YouTube, WiFi. Free wall bracket on 43"+.</p><div class="price">From $189</div><a class="btn" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20Smart%20TV" target="_blank">Order on WhatsApp</a></div>
+<div class="card product" data-cat="tvs" data-name="speaker soundbar"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600"><h3>Speakers & Soundbars</h3><p class="desc">Bluetooth Speakers, Soundbars, Home Theatre Systems.</p><div class="price">From $25</div><a class="btn" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20Speaker" target="_blank">Order on WhatsApp</a></div>
+</div>
+
+<div class="section-title">🎧 Accessories</div>
+<div class="grid">
+<div class="card product" data-cat="accessories" data-name="airpods earphones oraimo"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600"><h3>Earphones & AirPods</h3><p class="desc">Oraimo, Anker, AirPods, Samsung Buds - Original with warranty.</p><div class="price">From $9</div><a class="btn" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20Earphones" target="_blank">Order on WhatsApp</a></div>
+<div class="card product" data-cat="accessories" data-name="charger smart watch"><img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600"><h3>Smart Watches, Chargers & Covers</h3><p class="desc">Smart Watches, 45W Fast Chargers, Covers, Protectors, Power Banks.</p><div class="price">From $5</div><a class="btn" href="https://wa.me/254773903266?text=Hi%20Helix%20Solution!%20I%20want%20Accessories" target="_blank">Order on WhatsApp</a></div>
+</div>
+</div>
+</div>
+
+<!-- ============ REGISTER PAGE ============ -->
+<div id="register" class="page">
+<div class="box">
+<h3>Create Account</h3>
+<input id="regName" placeholder="Full Name">
+<input id="regPhone" placeholder="Phone Number e.g 0773903266">
+<input id="regEmail" placeholder="Email">
+<input id="regPass" type="password" placeholder="Create Password">
+<button class="btn-full" style="background:#25D366;color:#fff" onclick="register()">Create Account</button>
+<p>Already have account? <span class="link" onclick="showPage('login')">Login here</span></p>
+<p><span class="link" onclick="showPage('home')">← Back to Store</span></p>
+</div>
+</div>
+
+<!-- ============ LOGIN PAGE ============ -->
+<div id="login" class="page">
+<div class="box">
+<h3>Welcome Back - Login</h3>
+<input id="logEmail" placeholder="Email">
+<input id="logPass" type="password" placeholder="Password">
+<button class="btn-full" style="background:#0a0a23;color:#fff" onclick="login()">Login</button>
+<p>No account? <span class="link" onclick="showPage('register')">Register here</span></p>
+<p><span class="link" onclick="showPage('home')">← Back to Store</span></p>
+</div>
+</div>
+
+<footer>
+<b>HELIX SOLUTION</b><br>
+Kiminini, Kenya | 📞 +254 773 903 266<br>
+Pay on Delivery in Kiminini & Kitale | Countrywide Delivery<br>
+© 2026 Helix Solution
+</footer>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function showCat(cat,btn){
+  document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product').forEach(p=>{
+    p.style.display=(cat==='all'||p.dataset.cat===cat)?'block':'none';
+  });
+}
+function filterProducts(){
+  var q=document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll('.product').forEach(p=>{
+    p.style.display=p.dataset.name.includes(q)?'block':'none';
+  });
+}
+function register(){
+  var name=document.getElementById("regName").value;
+  var phone=document.getElementById("regPhone").value;
+  var email=document.getElementById("regEmail").value;
+  var pass=document.getElementById("regPass").value;
+  if(!name||!phone||!email||!pass){alert("Please fill all fields");return;}
+  localStorage.setItem("helix_user",JSON.stringify({name:name,phone:phone,email:email,pass:pass}));
+  localStorage.setItem("helix_loggedin","yes");
+  alert("Welcome "+name+"! Account created.");
+  checkLogin(); showPage('home');
+}
+function login(){
+  var email=document.getElementById("logEmail").value;
+  var pass=document.getElementById("logPass").value;
+  var user=JSON.parse(localStorage.getItem("helix_user")||"null");
+  if(user && user.email===email && user.pass===pass){
+    localStorage.setItem("helix_loggedin","yes");
+    alert("Welcome back "+user.name+"!");
+    checkLogin(); showPage('home');
+  } else { alert("Wrong email or password. If you are new, please Register first."); }
+}
+function logout(){ localStorage.setItem("helix_loggedin","no"); location.reload(); }
+function checkLogin(){
+  var user=JSON.parse(localStorage.getItem("helix_user")||"null");
+  var logged=localStorage.getItem("helix_loggedin");
+  if(user && logged==="yes"){
+    document.getElementById("welcome").style.display="block";
+    document.getElementById("welcome").innerText="Welcome back, "+user.name+" 👋 | Phone: "+user.phone;
+    document.getElementById("logoutBtn").style.display="inline-block";
+  }
+}
+function updS26(){
+  var s=document.getElementById("s26select").value;
+  document.getElementById("s26price").innerText=s.split(" - ")[1];
+  document.getElementById("s26wa").href="https://wa.me/254773903266?text="+encodeURIComponent("Hi Helix Solution! I want Galaxy S26 "+s);
+}
+function updUltra(){
+  var s=document.getElementById("ultselect").value;
+  document.getElementById("ultwa").href="https://wa.me/254773903266?text="+encodeURIComponent("Hi Helix Solution! I want Galaxy S26 Ultra "+s);
+}
+checkLogin();
+</script>
+</body>
+</html>
